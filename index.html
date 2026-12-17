@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1e9de">
+<title>Mikyle &amp; Symone</title>
+<meta property="og:title" content="Mikyle &amp; Symone">
+<meta property="og:description" content="Photos from the proposal. 17 December 2026">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='20' r='9' fill='none' stroke='%2335251b' stroke-width='3'/><path d='M11 5h10l3 4-8 7-8-7z' fill='%2394492f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="liquid" aria-hidden="true"></canvas>
+<div class="c-dot" aria-hidden="true"></div><div class="c-ring" aria-hidden="true"><span></span></div>
+
+<main id="page">
+  <header class="hero">
+    <div class="hero-text">
+      <h1 id="title">Mikyle &amp; Symone</h1>
+      <p id="caption" class="caption">17 December 2026</p>
+      <div class="row">
+        <span data-magnetic id="seeWrap" hidden><a class="btn btn-solid" href="#gallery">See the photos</a></span>
+        <span data-magnetic class="owner"><a class="btn btn-line" href="#add">Add photos</a></span>
+      </div>
+    </div>
+    <div class="pile" id="pile" aria-hidden="true"></div>
+  </header>
+
+  <section id="gallery" class="gallery" aria-label="Photos" hidden></section>
+  <p id="soon" class="soon" hidden>Photos are on their way.</p>
+
+  <section id="add" class="add owner" aria-labelledby="addTitle">
+    <h2 id="addTitle">Add photos</h2>
+    <div class="ways">
+      <div class="way" id="drop">
+        <h3>From this computer</h3>
+        <p>Drop photos anywhere on this page, or choose them here.</p>
+        <label class="btn btn-solid" for="files">Choose photos</label>
+        <input id="files" class="sr" type="file" accept="image/*,.heic,.heif" multiple>
+      </div>
+      <form class="way" id="driveForm" novalidate>
+        <h3>From Google Drive</h3>
+        <div id="driveNew">
+          <label for="link">Folder link. Sharing must be set to “Anyone with the link”.</label>
+          <div class="field">
+            <input id="link" type="url" placeholder="https://drive.google.com/drive/folders/…" autocomplete="off" spellcheck="false">
+            <button class="btn btn-solid" type="submit">Link folder</button>
+          </div>
+        </div>
+        <div id="driveOn" hidden>
+          <p id="driveInfo"></p>
+          <div class="row">
+            <button class="btn btn-solid" type="button" id="sync">Check for new photos</button>
+            <button class="btn btn-line" type="button" id="unlink">Unlink folder</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <p class="note">Only you see this section. People you share the published album with just see the photos.</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dropping" id="dropping" aria-hidden="true">Drop to add</div>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <img id="boxImg" alt="">
+  <p class="box-count" id="boxCount"></p>
+  <button class="box-btn box-close" id="boxClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="box-btn box-prev" id="boxPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="box-btn box-next" id="boxNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
