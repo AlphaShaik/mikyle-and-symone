@@ -45,6 +45,9 @@ function render(album) {
   const any = photos.length > 0;
   root.classList.toggle('no-photos', !any);
   $('gallery').hidden = $('seeWrap').hidden = !any;
+  const folder = /^https:\/\/drive\.google\.com\//.test(album.download || '') ? album.download : null;
+  $('downloadWrap').hidden = !folder;
+  if (folder) $('download').href = folder;
   $('soon').hidden = any || owner;
   $('gallery').replaceChildren(...photos.map(tile));
   $('pile').replaceChildren(...cover.map(p => {
